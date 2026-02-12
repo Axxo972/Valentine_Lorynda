@@ -1,0 +1,79 @@
+<script>
+    // ... (garder la partie création des pétales au début) ...
+
+    const messages = [
+        "non 🤨",
+        "Tu es vraiment sûre de toi...",
+        "Mais... je t'aime... pas toi ?...",
+        "tu joue à quoi 🤨🤨",
+        "ahhhh j'ai capté ton doigt a glissé enfaîte😮‍💨",
+        "Fait gaffe à ce que tu dis ça pourrait mal finir 👹",
+        "ok remet encore une fois non et tu verra.",
+        "Très bien... je lâche l'affaire tu as trop de vice...😓",
+        "t'es sah ?🤬",
+        "oublie pas que je connais ton adresse.",
+        "En vrai je rigole tu n'as pas le choix de dire oui dans tout les cas 🖕"
+    ];
+
+    let currentIndex = 0;
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const card = document.getElementById('main-card');
+    const body = document.body;
+
+    function moveButton(e) {
+        if(e) e.preventDefault();
+        
+        noBtn.innerText = messages[currentIndex];
+
+        if (currentIndex >= 5) {
+            body.classList.add('dark-mode');
+            card.classList.add('shake');
+        }
+
+        // --- LOGIQUE DE DÉPLACEMENT SÉCURISÉE ---
+        const padding = 20; // Distance mini du bord
+        const yesRect = yesBtn.getBoundingClientRect();
+        let newX, newY, isOverlapping;
+
+        do {
+            // Calculer une position aléatoire dans l'écran
+            newX = Math.random() * (window.innerWidth - noBtn.offsetWidth - (padding * 2)) + padding;
+            newY = Math.random() * (window.innerHeight - noBtn.offsetHeight - (padding * 2)) + padding;
+
+            // Vérifier si ça chevauche le bouton "Oui"
+            // On définit une zone de sécurité autour du bouton Oui
+            isOverlapping = (
+                newX < yesRect.right + 20 &&
+                newX + noBtn.offsetWidth > yesRect.left - 20 &&
+                newY < yesRect.bottom + 20 &&
+                newY + noBtn.offsetHeight > yesRect.top - 20
+            );
+        } while (isOverlapping); // Recommence si ça touche le bouton Oui
+
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = newX + 'px';
+        noBtn.style.top = newY + 'px';
+        noBtn.style.zIndex = "1000";
+
+        currentIndex++;
+
+        if (currentIndex >= messages.length) {
+            currentIndex = 0;
+            setTimeout(() => {
+                body.classList.remove('dark-mode');
+                card.classList.remove('shake');
+            }, 2000);
+        }
+    }
+
+    function sayYes() {
+        card.style.display = 'none';
+        noBtn.style.display = 'none';
+        body.classList.remove('dark-mode');
+        document.getElementById('success').style.display = 'block';
+        body.style.background = "linear-gradient(135deg, #fbb6ce 0%, #fff5f5 100%)";
+        
+        // Explosion de coeurs (garder ton code actuel ici)
+    }
+</script>
